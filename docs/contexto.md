@@ -67,6 +67,14 @@ Navegador ──► soft.ninja (Vercel, Next.js 14 estático: output "export")
 - Copias locales de Lucas: `%USERPROFILE%\.ninja-telegram-token` y `%USERPROFILE%\.ninja-resend-key`.
 - Se cargan desde /internal → Configuración o con `scripts/set-secret.mjs`.
 
+### Callback de Mercado Pago para tiendas (`/mp-ecommerce`)
+
+- `https://soft.ninja/mp-ecommerce` es la Redirect URL única de la app de Mercado Pago "Ninja Soft" para las tiendas online.
+- Es una regla `redirects` de `vercel.json`: según el prefijo de `state` (`<tienda>.<aleatorio>`) reenvía `code` y `state` al panel de esa tienda. Destinos fijos: nunca armar el destino con datos de la URL.
+- No usa claves ni guarda nada. Cada tienda valida el `state` contra su sesión y canjea el `code` en su servidor.
+- Tienda nueva o cambio de dominio: agregar o editar su regla acá. En la tienda van `MP_REDIRECT_URI` y `MP_STORE_KEY`.
+- Sin regla que coincida se ve `public/mp-ecommerce.html`.
+
 ### DNS (Namecheap → Advanced DNS)
 
 | Tipo | Host | Valor |

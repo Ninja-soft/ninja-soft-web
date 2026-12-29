@@ -1,6 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/mp-ecommerce",
+      "has": [{ "type": "query", "key": "state", "value": "kairos\\.[A-Za-z0-9_-]+" }],
+      "destination": "https://kairos-production-e57744ef.up.railway.app/admin/mercadopago/callback",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
