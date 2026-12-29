@@ -5,7 +5,7 @@
     {
       "source": "/mp-ecommerce",
       "has": [{ "type": "query", "key": "state", "value": "kairos\\.[A-Za-z0-9_-]+" }],
-      "destination": "https://kairos-production-e57744ef.up.railway.app/admin/mercadopago/callback",
+      "destination": "https://kairossports.store/admin/mercadopago/callback",
       "permanent": false
     }
   ],
